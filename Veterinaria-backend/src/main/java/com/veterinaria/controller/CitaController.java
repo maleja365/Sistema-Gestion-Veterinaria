@@ -15,7 +15,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/citas")
-@Tag(name = "Citas", description = "Propietario: solicita y consulta. Veterinario: gestiona las asignadas.")
+@Tag(name = "Citas", description = "CRUD de citas. Propietario: solicita, edita y elimina las suyas. Veterinario: gestiona el estado de las asignadas.")
 public class CitaController {
 
     private final CitaService citas;
@@ -37,6 +37,20 @@ public class CitaController {
     public ResponseEntity<CitaResponse> solicitar(@Valid @RequestBody CitaRequest request, Authentication auth) {
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(CitaResponse.de(citas.solicitar(usuarios.actual(auth.getName()), request)));
+    }
+
+    @Operation(summary = "Editar una cita pendiente (solo PROPIETARIO dueño)")
+    @PutMapping("/{id}")
+    public CitaResponse actualizar(@PathVariable Long id, @Valid @RequestBody CitaRequest request,
+                                   Authentication auth) {
+        return CitaResponse.de(citas.actualizar(usuarios.actual(auth.getName()), id, request));
+    }
+
+    @Operation(summary = "Eliminar una cita pendiente o cancelada (solo PROPIETARIO dueño)")
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> eliminar(@PathVariable Long id, Authentication auth) {
+        citas.eliminar(usuarios.actual(auth.getName()), id);
+        return ResponseEntity.noContent().build();
     }
 
     @Operation(summary = "Confirmar, atender o cancelar una cita (solo VETERINARIO asignado)")

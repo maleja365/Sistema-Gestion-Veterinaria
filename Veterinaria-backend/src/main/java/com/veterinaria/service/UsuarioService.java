@@ -1,13 +1,16 @@
 package com.veterinaria.service;
 
+import com.veterinaria.dto.Dtos.PropietarioRequest;
 import com.veterinaria.dto.Dtos.RegistroRequest;
 import com.veterinaria.dto.Dtos.VeterinarioRequest;
 import com.veterinaria.exception.ApiException;
+import com.veterinaria.model.Mascota;
 import com.veterinaria.model.Usuario;
 import com.veterinaria.repository.*;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Locale;
@@ -21,15 +24,17 @@ public class UsuarioService {
 
     private final UsuarioRepository repository;
     private final PasswordEncoder encoder;
+    private final MascotaRepository mascotas;
     private final CitaRepository citas;
     private final DiagnosticoRepository diagnosticos;
     private final VacunaRepository vacunas;
 
     public UsuarioService(UsuarioRepository repository, PasswordEncoder encoder,
-                          CitaRepository citas, DiagnosticoRepository diagnosticos,
-                          VacunaRepository vacunas) {
+                          MascotaRepository mascotas, CitaRepository citas,
+                          DiagnosticoRepository diagnosticos, VacunaRepository vacunas) {
         this.repository = repository;
         this.encoder = encoder;
+        this.mascotas = mascotas;
         this.citas = citas;
         this.diagnosticos = diagnosticos;
         this.vacunas = vacunas;
@@ -46,7 +51,7 @@ public class UsuarioService {
         return crear(r.nombre(), r.correo(), r.password(), PROPIETARIO);
     }
 
-    // ---- Casos de uso del administrador: Gestionar veterinarios ----
+    // ================= VETERINARIOS (CRUD del administrador) =================
     public List<Usuario> listarVeterinarios() {
         return repository.findByRol(VETERINARIO);
     }
@@ -60,25 +65,7 @@ public class UsuarioService {
     }
 
     public Usuario actualizarVeterinario(Long id, VeterinarioRequest r) {
-        Usuario vet = veterinario(id);
-        String correo = normalizar(r.correo());
-
-        repository.findByCorreo(correo).ifPresent(otro -> {
-            if (!otro.getId().equals(id)) {
-                throw new ApiException(HttpStatus.CONFLICT, "Ese correo ya está registrado.");
-            }
-        });
-
-        if (r.password() != null && !r.password().isBlank()) {
-            if (r.password().length() < 8) {
-                throw new ApiException(HttpStatus.BAD_REQUEST,
-                        "La nueva contraseña debe tener al menos 8 caracteres.");
-            }
-            vet.setPassword(encoder.encode(r.password()));
-        }
-        vet.setNombre(r.nombre().trim());
-        vet.setCorreo(correo);
-        return repository.save(vet);
+        return actualizar(veterinario(id), r.nombre(), r.correo(), r.password());
     }
 
     public void eliminarVeterinario(Long id) {
@@ -97,7 +84,57 @@ public class UsuarioService {
                 .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "El veterinario no existe."));
     }
 
+    // ================= PROPIETARIOS (el administrador los consulta, edita y elimina) =================
+    // No se crean aquí: el propietario se registra solo (POST /api/auth/registro).
+    public List<Usuario> listarPropietarios() {
+        return repository.findByRol(PROPIETARIO);
+    }
+
+    public Usuario actualizarPropietario(Long id, PropietarioRequest r) {
+        return actualizar(propietario(id), r.nombre(), r.correo(), r.password());
+    }
+
+    /** Elimina al propietario junto con sus mascotas y todo lo asociado a ellas. */
+    @Transactional
+    public void eliminarPropietario(Long id) {
+        Usuario propietario = propietario(id);
+        for (Mascota m : mascotas.findByPropietarioId(id)) {
+            citas.deleteByMascotaId(m.getId());
+            diagnosticos.deleteByMascotaId(m.getId());
+            vacunas.deleteByMascotaId(m.getId());
+            mascotas.delete(m);
+        }
+        repository.delete(propietario);
+    }
+
+    public Usuario propietario(Long id) {
+        return repository.findById(id)
+                .filter(u -> PROPIETARIO.equals(u.getRol()))
+                .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "El propietario no existe."));
+    }
+
     // ---- util ----
+    private Usuario actualizar(Usuario u, String nombre, String correoNuevo, String password) {
+        String correo = normalizar(correoNuevo);
+
+        repository.findByCorreo(correo).ifPresent(otro -> {
+            if (!otro.getId().equals(u.getId())) {
+                throw new ApiException(HttpStatus.CONFLICT, "Ese correo ya está registrado.");
+            }
+        });
+
+        if (password != null && !password.isBlank()) {
+            if (password.length() < 8) {
+                throw new ApiException(HttpStatus.BAD_REQUEST,
+                        "La nueva contraseña debe tener al menos 8 caracteres.");
+            }
+            u.setPassword(encoder.encode(password));
+        }
+        u.setNombre(nombre.trim());
+        u.setCorreo(correo);
+        return repository.save(u);
+    }
+
     private Usuario crear(String nombre, String correo, String password, String rol) {
         String email = normalizar(correo);
         if (repository.existsByCorreo(email)) {

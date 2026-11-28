@@ -28,7 +28,7 @@ public class CitaService {
         this.usuarios = usuarios;
     }
 
-    /** Propietario: sus citas. Veterinario: las citas que le asignaron. */
+    /** READ — Propietario: sus citas. Veterinario: las citas que le asignaron. */
     public List<Cita> listar(Usuario usuario) {
         List<Cita> lista = UsuarioService.PROPIETARIO.equals(usuario.getRol())
                 ? repository.findByMascotaPropietarioId(usuario.getId())
@@ -38,7 +38,7 @@ public class CitaService {
                 .toList();
     }
 
-    /** Caso de uso del propietario: Solicitar cita. */
+    /** CREATE — Caso de uso del propietario: Solicitar cita. */
     public Cita solicitar(Usuario propietario, CitaRequest r) {
         Mascota mascota = mascotas.obtener(propietario, r.mascotaId()); // valida que sea suya
         Usuario vet = usuarios.veterinario(r.veterinarioId());
@@ -52,7 +52,30 @@ public class CitaService {
         return repository.save(c);
     }
 
-    /** Caso de uso del veterinario: Gestionar citas. */
+    /** UPDATE — El propietario puede editar su cita mientras siga Pendiente. */
+    public Cita actualizar(Usuario propietario, Long id, CitaRequest r) {
+        Cita c = obtenerPropia(propietario, id);
+        if (!"Pendiente".equals(c.getEstado())) {
+            throw new ApiException(HttpStatus.CONFLICT, "Solo puedes editar citas que estén pendientes.");
+        }
+        c.setMascota(mascotas.obtener(propietario, r.mascotaId()));
+        c.setVeterinario(usuarios.veterinario(r.veterinarioId()));
+        c.setFechaHora(r.fechaHora());
+        c.setMotivo(r.motivo().trim());
+        return repository.save(c);
+    }
+
+    /** DELETE — El propietario puede eliminar sus citas Pendientes o Canceladas. */
+    public void eliminar(Usuario propietario, Long id) {
+        Cita c = obtenerPropia(propietario, id);
+        if (!"Pendiente".equals(c.getEstado()) && !"Cancelada".equals(c.getEstado())) {
+            throw new ApiException(HttpStatus.CONFLICT,
+                    "Solo puedes eliminar citas pendientes o canceladas.");
+        }
+        repository.delete(c);
+    }
+
+    /** UPDATE (estado) — Caso de uso del veterinario: Gestionar citas. */
     public Cita cambiarEstado(Usuario vet, Long id, String estado) {
         Cita c = repository.findById(id)
                 .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "La cita no existe."));
@@ -67,5 +90,14 @@ public class CitaService {
         }
         c.setEstado(estado);
         return repository.save(c);
+    }
+
+    private Cita obtenerPropia(Usuario propietario, Long id) {
+        Cita c = repository.findById(id)
+                .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "La cita no existe."));
+        if (!c.getMascota().getPropietario().getId().equals(propietario.getId())) {
+            throw new ApiException(HttpStatus.FORBIDDEN, "Esa cita no te pertenece.");
+        }
+        return c;
     }
 }

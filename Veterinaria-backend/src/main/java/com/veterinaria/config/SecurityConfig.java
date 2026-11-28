@@ -68,7 +68,7 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.POST, "/api/auth/registro", "/api/auth/login").permitAll()
                 .requestMatchers("/api/auth/**").authenticated()
 
-                // ADMIN: gestionar veterinarios + estadísticas (nada más)
+                // ADMIN: gestionar veterinarios y propietarios + estadísticas (no crea mascotas ni citas)
                 .requestMatchers("/api/admin/**").hasRole("ADMIN")
 
                 // PROPIETARIO: sus mascotas y sus citas
@@ -77,10 +77,14 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.PUT, "/api/mascotas/*").hasRole("PROPIETARIO")
                 .requestMatchers(HttpMethod.DELETE, "/api/mascotas/*").hasRole("PROPIETARIO")
                 .requestMatchers(HttpMethod.POST, "/api/citas").hasRole("PROPIETARIO")
+                .requestMatchers(HttpMethod.PUT, "/api/citas/*").hasRole("PROPIETARIO")
+                .requestMatchers(HttpMethod.DELETE, "/api/citas/*").hasRole("PROPIETARIO")
 
                 // VETERINARIO: gestionar citas, registrar diagnóstico y vacunas
                 .requestMatchers(HttpMethod.PATCH, "/api/citas/*/estado").hasRole("VETERINARIO")
                 .requestMatchers(HttpMethod.POST, "/api/diagnosticos", "/api/vacunas").hasRole("VETERINARIO")
+                .requestMatchers(HttpMethod.PUT, "/api/diagnosticos/*", "/api/vacunas/*").hasRole("VETERINARIO")
+                .requestMatchers(HttpMethod.DELETE, "/api/diagnosticos/*", "/api/vacunas/*").hasRole("VETERINARIO")
 
                 // Consultas compartidas entre PROPIETARIO y VETERINARIO
                 // (el servicio limita al propietario a lo suyo)

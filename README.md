@@ -89,17 +89,15 @@ Abrir el proyecto en Visual Studio Code y localizar las carpetas correspondiente
 
 ### 7.3. Ejecutar el frontend
 
-1. Abrir en Visual Studio Code la carpeta del frontend.
-2. Localizar el archivo HTML principal.
-3. Hacer clic derecho sobre el archivo.
-4. Seleccionar **Open with Live Server**.
-5. Abrir la dirección local que muestra el navegador.
+1. Abrir en Visual Studio Code la carpeta `veterinaria-react`.
+2. En la terminal ejecutar:
 
-Durante el desarrollo, el frontend se ejecuta en:
+```bash
+npm install
+npm run dev
+```
 
-http://127.0.0.1:5500/
-
-Este puerto corresponde al servidor local de Live Server y puede cambiar según la configuración del entorno.
+3. Abrir http://localhost:5173/ (requiere Node.js 18 o superior).
 
 ### 7.4. Configurar la base de datos
 

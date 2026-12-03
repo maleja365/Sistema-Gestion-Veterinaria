@@ -31,17 +31,25 @@ El sistema contempla las siguientes funcionalidades:
 
 ### Frontend
 
-- HTML5: estructura de las páginas web.
-- CSS3: estilos y diseño visual.
-- JavaScript: interactividad y comunicación con el backend.
+- React: biblioteca utilizada para desarrollar las interfaces y los componentes de la aplicación.
+- HTML5: estructura de los elementos de la interfaz.
+- CSS3: estilos y diseño visual del sistema.
+- JavaScript: lógica e interactividad de la aplicación.
 - Visual Studio Code: editor utilizado para desarrollar el frontend.
-- Live Server: servidor local utilizado para visualizar la aplicación durante el desarrollo.
+- Node.js y npm: entorno y gestor de paquetes utilizados para ejecutar y administrar las dependencias del frontend.
+- Vite: herramienta utilizada para ejecutar y facilitar el desarrollo del frontend.
 
 ### Backend
 
 - Java: lenguaje de programación.
-- Spring Boot: framework para desarrollar la aplicación y los servicios del backend.
-- API REST: comunicación entre el frontend y el backend.
+- Spring Boot: framework utilizado para desarrollar la aplicación y los servicios del backend.
+- API REST: permite la comunicación entre el frontend y el backend.
+
+### Base de datos y control de versiones
+
+- MySQL: sistema gestor de base de datos.
+- Git: herramienta de control de versiones.
+- GitHub: plataforma utilizada para alojar el repositorio del proyecto.
 
 ### Base de datos y control de versiones
 
@@ -53,7 +61,7 @@ El sistema contempla las siguientes funcionalidades:
 
 VetCare está dividido en dos componentes principales:
 
-**Frontend:** desarrollado con HTML, CSS y JavaScript en Visual Studio Code. Presenta las interfaces y permite que los usuarios interactúen con las funcionalidades del sistema.
+**Frontend:** desarrollado con React, JavaScript, HTML y CSS. Utiliza componentes para construir las interfaces y facilitar la interacción de los usuarios con las diferentes funcionalidades del sistema. Vite se utiliza como herramienta para ejecutar el entorno de desarrollo.
 
 **Backend:** desarrollado con Java y Spring Boot. Procesa las solicitudes del frontend, aplica la lógica del negocio y gestiona las operaciones de datos mediante los servicios implementados.
 
@@ -71,13 +79,21 @@ La comunicación entre ambos componentes se realiza mediante solicitudes HTTP a 
 
 Para ejecutar el proyecto se requiere:
 
-- Visual Studio Code.
-- Un navegador web.
-- La extensión Live Server de Visual Studio Code.
-- Java en la versión compatible con el proyecto.
-- Maven o Maven Wrapper, según la configuración del backend.
-- MySQL, si se utiliza como base de datos.
-- Git, para clonar y actualizar el repositorio.
+**Frontend**
+
+-Visual Studio Code.
+-Node.js (versión compatible con el proyecto).
+-npm (incluido con Node.js).
+-Un navegador web.
+-Backend
+
+**Backend**
+-Java en la versión compatible con el proyecto.
+-Maven o Maven Wrapper, según la configuración del backend.
+-MySQL para la gestión de la base de datos.
+
+**Control de versiones**
+Git, para clonar y actualizar el repositorio.
 
 ### 7.2. Obtener el código fuente
 
@@ -181,6 +197,7 @@ Se completó la integración entre el frontend, el backend y la base de datos, j
 
 El proyecto queda disponible en GitHub para su consulta y revisión.
 en la Version 2
+<img width="1917" height="775" alt="image" src="https://github.com/user-attachments/assets/bc5ba47e-984e-44d4-a153-d1e262b0c0af" />
 
 
 **Repositorio:** https://github.com/maleja365/Sistema-Gestion-Veterinaria

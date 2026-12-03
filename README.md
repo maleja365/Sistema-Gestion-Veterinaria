@@ -130,8 +130,15 @@ El puerto del backend depende de la configuración de Spring Boot y debe verific
 - Diagrama de la base de datos.
 - <img width="673" height="857" alt="image" src="https://github.com/user-attachments/assets/de3716f8-0908-424f-a928-3138a19473a4" />
 
+-Inicio de sesión SOLO PROPIETARIOS
+<img width="1917" height="921" alt="image" src="https://github.com/user-attachments/assets/9ef5bb79-8171-4dce-8909-54dfdbb7fc98" />
+
+-Estadísticas del Panel Administrador
+<img width="1917" height="922" alt="image" src="https://github.com/user-attachments/assets/8ba36a8d-1431-4f6c-aa51-4b7b5a081c04" />
+
 - Crud Mascotas
   <img width="1912" height="973" alt="image" src="https://github.com/user-attachments/assets/fc2ad827-3faf-4b66-bd87-c2c763a53552" />
+  
   -Crud crear Veterinarios
 <img width="1917" height="968" alt="image" src="https://github.com/user-attachments/assets/f93880d8-2229-407d-a999-0c5524139090" />
 <img width="1917" height="907" alt="image" src="https://github.com/user-attachments/assets/384695d0-3819-4829-a367-1531a60dc717" />
@@ -140,11 +147,19 @@ El puerto del backend depende de la configuración de Spring Boot y debe verific
 <img width="1592" height="927" alt="image" src="https://github.com/user-attachments/assets/5cc3b2b7-7d01-47ec-98fc-a92a7715af60" />
 <img width="1605" height="917" alt="image" src="https://github.com/user-attachments/assets/90098711-1b45-48cc-b7ef-1eee31dbac30" />
 
+-Crud Vacunas
+<img width="858" height="772" alt="image" src="https://github.com/user-attachments/assets/2f8ef03f-261a-4533-a24d-0e16abbcc361" />
+
+-Crud Historial Medico
+<img width="1628" height="913" alt="image" src="https://github.com/user-attachments/assets/d5371321-441e-4b64-933e-f04e94a8a687" />
 
 
 - Pruebas de funcionamiento del frontend y backend.
 <img width="1912" height="1017" alt="image" src="https://github.com/user-attachments/assets/098e1f53-7c92-4141-9056-1773221ce7cc" />
-<img width="1912" height="1015" alt="image" src="https://github.com/user-attachments/assets/183930f7-5fe5-4a62-adf5-5579879000fc" />
+<img width="1917" height="956" alt="image" src="https://github.com/user-attachments/assets/4482a1ee-3d9c-4108-8f9c-6d947c1aa562" />
+<img width="1917" height="1017" alt="image" src="https://github.com/user-attachments/assets/3b5b09a1-3dea-41e6-8dd2-f22a396f4edf" />
+
+
 
 - Enlace al tablero de Jira.
 - https://malejaestrada31.atlassian.net/jira/software/projects/SCRUM/boards/1?filter=&groupBy=assignee&atlOrigin=eyJpIjoiMzY2NDg0ODE1ZWU2NGY0N2JkODIzNDFkZjI3ZDMwMGUiLCJwIjoiaiJ9
@@ -158,5 +173,15 @@ El proyecto utiliza Git y GitHub para almacenar el código fuente y registrar lo
 
 ## 10. Estado del proyecto
 
-VetCare se encuentra en desarrollo. Las funcionalidades, pruebas y documentación se completarán progresivamente hasta cumplir los requisitos establecidos para la entrega final.
+## 10. Estado final del proyecto
+
+El proyecto **VetCare** ha sido finalizado, cumpliendo con los objetivos y funcionalidades planteadas. El sistema permite gestionar la información de propietarios, veterinarios y mascotas, así como administrar citas, historiales médicos, diagnósticos y vacunas.
+
+Se completó la integración entre el frontend, el backend y la base de datos, junto con las respectivas pruebas de funcionamiento.
+
+El proyecto queda disponible en GitHub para su consulta y revisión.
+en la Version 2
+
+
+**Repositorio:** https://github.com/maleja365/Sistema-Gestion-Veterinaria
 
